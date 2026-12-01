@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bandit Kill Combos</title>
+<meta name="description" content="Find which MapleStory Classic World monsters a Bandit can kill with combos of Steal and Savage Blow. Kill probability and EXP per cast.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bandit Kill Combos">
+<meta property="og:description" content="Which monsters die to Steal + Savage Blow? Kill probability and EXP per cast for MapleStory Classic World Bandits.">
+<meta property="og:url" content="https:/bluegreytiger.github.io/maplestory-bandit-kill-combos/">
+<meta property="og:image" content="https://bluegreytiger.github.io/maplestory-bandit-kill-combos/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bandit Kill Combos for MapleStory Classic World">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b4561f">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f6f2;--card:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e2e0d8;--ac:#b4561f;--ok:#d7f0d9;--okt:#1b5e20;--mid:#fff3cd}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#1f2227;--tx:#e8e8e6;--mu:#9aa0a6;--bd:#33373d;--ac:#f0985b;--ok:#1e4a26;--okt:#b8f0bf;--mid:#4a3f17}}
+:root[data-theme="dark"]{--bg:#16181c;--card:#1f2227;--tx:#e8e8e6;--mu:#9aa0a6;--bd:#33373d;--ac:#f0985b;--ok:#1e4a26;--okt:#b8f0bf;--mid:#4a3f17}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);margin:0 0 8px}
+.sub{color:var(--mu);margin:0 0 12px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px;max-width:1100px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:5px 6px;width:100%;box-sizing:border-box}
+.ck{flex-direction:row;align-items:center;gap:6px;color:var(--tx)}.ck input{width:auto}
+.info{font-size:12px;color:var(--mu);margin-top:8px}
+button{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th,td{padding:4px 7px;border-bottom:1px solid var(--bd);text-align:right}
+th{position:sticky;top:0;background:var(--card);color:var(--mu);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.ok{background:var(--ok);color:var(--okt);font-weight:600}.mid{background:var(--mid)}
+.best{text-align:left}.mu{color:var(--mu)}
+</style></head><body>
+<h1>Bandit Kill Combos</h1>
+<p class="sub">Which monsters die to a mix of Steal and Savage Blow? Enter your build, pick a threshold, read the table. Fan-made estimate, not official.</p>
+<div class="card"><h2>Your build</h2><div class="g">
+<label>Level<input id="lv" type="number" value="70"></label>
+<label>LUK (total)<input id="luk" type="number" value="343"></label>
+<label>STR (total)<input id="str" type="number" value="4"></label>
+<label>DEX (total)<input id="dex" type="number" value="65"></label>
+<label>Accuracy (final)<input id="acc" type="number" value="147"></label>
+<label>Total W.ATK<input id="watk" type="number" value="100"></label>
+<label>Crit rate %<input id="cr" type="number" value="5"></label>
+<label>Crit damage % (150 = 1.5×)<input id="cd" type="number" value="120"></label>
+<label>Dagger Mastery lv (0–20)<input id="mast" type="number" min="0" max="20" value="20"></label>
+<label>Other Attack Power buff<input id="ap" type="number" value="0"></label>
+<label>Steal level (1–30)<input id="sl" type="number" min="1" max="30" value="30"></label>
+<label>Savage Blow level (1–30)<input id="bl" type="number" min="1" max="30" value="30"></label>
+</div><div class="info" id="dr"></div></div>
+<div class="card"><h2>Combos to test</h2><div class="g">
+<label>Max Steal casts<input id="maxS" type="number" min="0" max="4" value="2"></label>
+<label>Max Savage Blow casts<input id="maxB" type="number" min="0" max="4" value="2"></label>
+<label>Kill probability threshold %<input id="th" type="number" min="1" max="100" value="95"></label>
+<label>Cast order<select id="ord"><option value="s">Steal first</option><option value="b">Savage Blow first</option></select></label>
+<label>Simulation trials<select id="n"><option>1000</option><option selected>2000</option><option>5000</option><option>10000</option></select></label>
+</div>
+<div class="g" style="margin-top:8px">
+<label class="ck"><input id="pre" type="checkbox">Steal AP buff already active</label>
+<label class="ck"><input id="noboss" type="checkbox" checked>Hide bosses</label>
+<label class="ck"><input id="novar" type="checkbox" checked>Hide quest / test variants</label>
+<label class="ck"><input id="onlyk" type="checkbox">Only show killable</label>
+</div>
+<div class="info">S = Steal cast, SB = Savage Blow cast. “2S+1SB” means two Steals then one Savage Blow (or the reverse order, as selected). A combo counts as a kill if total damage reaches the monster’s HP. Steal’s Attack Power buff only helps casts that come after a successful steal.</div>
+<div style="margin-top:8px"><button id="run">Recalculate</button> <span id="st" class="mu"></span></div></div>
+<div class="card"><h2>Results (killable monsters ranked by EXP per cast)</h2><div class="tw"><table id="tb"></table></div>
+<div class="info">Green = reaches your threshold; yellow = at least 50%. “Best combo” = fewest casts that reach the threshold, then lowest MP. Not modeled: DoT, attack speed, MP running out, Steal’s stun, other players’ damage. Dagger Mastery skill level converts to mastery level 1 at skill lv 1–3, then ⌊lv/2⌋ (lv 4–5 = 2 … lv 20 = 10), per MeowDB’s skill table. The skill also adds +1% crit rate per level, so include that in the crit rate field. Monster stats come from MeowDB’s monster table (about 90 entries, plus Faust from his MeowDB page; Orbis, El Nath, Ludibrium and some event monsters are missing). Formulas follow MeowDB’s damage guide.</div></div>
+<script>
+// name, lv, HP, physical DEF, avoid, EXP, flag (1 boss, 2 variant)
+const MOBS=[["Snail",1,45,0,0,2],["Blue Snail",2,51,0,0,4],["Shroom",3,62,0,0,6],["Red Snail",4,68,0,0,8],["Stump",5,133,30,0,10],["Slime",6,115,10,0,12],["Pig",7,128,0,0,13],["Orange Mushroom",8,142,0,0,15],["Ribbon Pig",10,172,0,6,19],["Dark Stump",11,236,30,5,21],["Octopus",12,191,0,7,23],["Green Mushroom",14,233,0,8,26],["Bubbling",15,259,20,9,28],["Axe Stump",17,371,30,8,32],["Blue Mushroom",19,342,10,11,35],["Ghost Stump",19,404,15,7,35],["Stirge",20,296,5,13,37],["Mano",20,7420,20,13,148,1],["Jr. Necki",21,272,15,14,39],["Ligator (KPQ)",21,778,10,9,68,2],["Horny Mushroom",22,403,10,13,41],["Dark Axe Stump",23,547,30,11,43],["Wooden Mask",23,462,0,14,43],["Zombie Mushroom",24,436,10,14,45],["Rocky Mask",24,479,30,14,45],["Wild Boar",25,510,20,15,46],["Jr. Necki (KPQ)",25,765,0,12,80,2],["Evil Eye",27,606,10,16,50],["Iron Hog",28,572,500,17,52],["Fairy 2/3/4",29,593,0,20,54],["Curse Eye (KPQ)",29,1186,10,13,94,2],["Evil Eye (2nd job test)",30,789,10,20,56,2],["Zombie Mushroom (test)",30,718,15,20,56,2],["Curse Eye alt2 (test)",30,789,30,20,56,2],["Horny Mushroom (test)",30,718,10,20,56,2],["Cold Eye (test)",30,789,0,18,56,2],["Blue Mushroom (test)",30,789,10,18,56,2],["Fire Boar (test)",30,718,10,18,56,2],["Lupin (test)",30,718,0,20,56,2],["Ligator",31,853,10,21,58],["Fire Boar",32,842,10,21,60],["King Slime",32,16820,15,11,2400,1],["Curse Eye",33,1001,20,22,63],["Jr. Wraith",34,982,30,25,66],["Jr. Boogie 1/2",35,1395,50,26,69],["Stumpy",35,19220,20,24,276,1],["Lupin",37,1336,5,27,75],["Lorang",38,1714,10,24,78],["Glowshroom",39,1377,15,25,82],["Cold Eye",40,1894,10,25,85],["Raffle",40,1722,20,25,85],["Mushmom",40,34440,15,29,340,1],["Zombie Lupin",41,1774,5,29,89],["Golden Stirge",42,1278,15,29,93],["Aqumander",43,2069,20,27,98],["Skeledog",44,2134,15,27,102],["Copper Drake",45,2379,15,28,107],["Echopus",45,2163,10,28,107],["Tortie",46,2226,30,25,111],["Rafflesia",47,2285,20,29,117],["Mummydog",47,2513,15,29,117],["Wraith",48,2350,30,32,122],["Shade",48,47000,30,35,488,1],["Clang",49,2657,10,30,127],["Drake",50,2950,15,27,133],["Duskmander",50,2682,10,30,133],["Croco",52,3136,10,31,146],["Myewood",54,3924,20,29,160],["Malady",55,2998,5,33,167],["Zombie Mushmom",55,66640,10,37,668,1],["Stone Golem",56,5134,25,30,175],["Rotten Mushroom",56,3520,20,34,183],["Skeleton Soldier",57,3872,15,34,183],["Dark Stone Golem",58,5428,5,31,192],["Sporewood",59,4834,20,32,201],["Red Drake",60,5184,15,35,211],["Rotten Mushmom",60,86400,20,39,844,1],["Wild Kargo",62,5057,30,36,231],["Officer Skeleton",63,5976,15,37,242],["Tauromacis",70,9328,25,41,337],["Commander Skeleton",73,11915,15,42,390],["Taurospear",75,12535,5,48,429],["Faust",65,116580,10,45,1064,1],["Orange Slime (variant)",20,1855,0,6,64,2],["Jr. Balrog",80,325400,15,49,2188,1]];
+const SMP=[10,10,11,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24];
+const $=id=>document.getElementById(id),num=id=>+$(id).value||0,chk=id=>$(id).checked;
+const IDS=["lv","luk","str","dex","acc","watk","cr","cd","mast","ap","sl","bl","maxS","maxB","th","ord","n","pre","noboss","novar","onlyk"];
+function bmp(l){return l<5?14:l<8?15:l<11?16:l<15?19:l<18?20:l<21?21:l<24?24:l<27?25:l<30?26:28}
+function params(){
+ const sl=Math.min(30,Math.max(1,num("sl"))),bl=Math.min(30,Math.max(1,num("bl")));
+ const ml=(x=>x<1?0:Math.max(1,Math.floor(x/2)))(Math.min(20,num("mast")));
+ return{lv:num("lv"),luk:num("luk"),sec:num("str")+num("dex"),acc:num("acc"),wat:num("watk"),cr:num("cr")/100,cd:num("cd")/100,
+ M:(ml/10+.1)*.7,ap:num("ap"),pre:chk("pre"),
+ sS:(sl<30?118+2*sl:180)/100,sAP:sl<30?sl+4:35,sCh:(sl<30?28+2*sl:90)/100,sMP:SMP[sl-1],
+ bS:[65,66,67,68,69,70,71,72,73,75][(bl-1)%10]/100,bH:bl<11?4:bl<21?5:6,bMP:bmp(bl)};}
+function hitP(k,m){const L=Math.max(0,m.lv-k.lv),A=k.acc*100/(10*L+255),D=A-m.eva;
+ if(m.eva<=0||D>=25+L*(.5*k.lv+15))return 1;const f=.15+.2/(1+Math.exp(D/12)),q=m.eva/A;
+ return q<=1-f?1:q>=1+f?0:(1+f-q)/(2*f)}
+function range(k,S,W,ap){const base=(a)=>S*k.wat*(a+(k.luk*W*(a<1?k.M:1)+k.sec)/100+ap/50);return[Math.floor(base(.8)),Math.floor(base(1))]}
+function showRange(){const k=params(),a=range(k,k.sS,1,k.ap),b=range(k,k.bS,2,k.ap);
+ $("dr").textContent="Per-hit damage before monster DEF and crits: Steal "+a[0]+"–"+a[1]+" (×1 hit); Savage Blow "+b[0]+"–"+b[1]+" (×"+k.bH+" hits). Steal "+k.sMP+" MP, "+Math.round(k.sCh*100)+"% steal chance, +"+k.sAP+" AP on success; Savage Blow "+k.bMP+" MP."}
+function simulate(seq,m,k,N){
+ const gap=m.lv-k.lv,ls=gap<=0?1:gap<10?1/(1+gap*gap*.005):1/(1+gap*.05),mul=100/(m.pdef+100)*ls,ph=hitP(k,m);
+ if(ph===0)return 0;let kills=0;
+ const hit=(S,W,ap)=>{const B=.8+.2*Math.random(),Q=k.luk*(k.M+(1-k.M)*Math.random());
+  let r=S*k.wat*(B+(Q*W+k.sec)/100+ap/50)*mul;if(Math.random()<k.cr)r*=k.cd;return Math.min(99999,Math.max(1,Math.floor(r)))};
+ for(let t=0;t<N;t++){let tot=0,st=k.pre;
+  for(let i=0;i<seq.length&&tot<m.hp;i++){const ap=Math.max(k.ap,st?k.sAP:0);
+   if(seq[i]==="S"){if(Math.random()<ph){tot+=hit(k.sS,1,ap);if(!st&&Math.random()<k.sCh)st=true}}
+   else for(let h=0;h<k.bH;h++)if(Math.random()<ph)tot+=hit(k.bS,2,ap)}
+  if(tot>=m.hp)kills++}
+ return kills/N}
+let data=null,token=0,combos=[];
+async function run(){
+ const my=++token,k=params();showRange();
+ const mS=Math.min(4,num("maxS")),mB=Math.min(4,num("maxB")),N=num("n"),first=$("ord").value;
+ combos=[];for(let s=0;s<=mS;s++)for(let b=0;b<=mB;b++)if(s+b>0){
+  const S="S".repeat(s),B="B".repeat(b);combos.push({s,b,seq:first==="s"?S+B:B+S,c:s+b,mp:s*k.sMP+b*k.bMP,lab:(s?s+"S":"")+(s&&b?"+":"")+(b?b+"SB":"")})}
+ combos.sort((x,y)=>x.c-y.c||x.mp-y.mp);
+ const res=[];
+ const ALL=MOBS;
+ for(let i=0;i<ALL.length;i++){const a=ALL[i],m={name:a[0],lv:a[1],hp:a[2],pdef:a[3],eva:a[4],exp:a[5],fl:a[6]||0};
+  if(chk("noboss")&&m.fl===1||chk("novar")&&m.fl===2)continue;
+  res.push({m,hp:hitP(k,m),p:combos.map(c=>simulate(c.seq,m,k,N))});
+  if(i%4===0){$("st").textContent="Simulating… "+Math.round(i/ALL.length*100)+"%";await new Promise(r=>setTimeout(r));if(my!==token)return}}
+ data=res;$("st").textContent="Done.";render()}
+function render(){
+ if(!data)return;const th=num("th")/100;
+ const rows=data.map(r=>{let best=null;for(let j=0;j<combos.length;j++)if(r.p[j]>=th){best=j;break}
+  return{...r,best,epc:best===null?0:r.m.exp/combos[best].c}});
+ const list=rows.filter(r=>!chk("onlyk")||r.best!==null);
+ list.sort((a,b)=>(b.best!==null)-(a.best!==null)||b.epc-a.epc||b.m.exp-a.m.exp);
+ let h="<tr><th>Monster</th><th>Lv</th><th>HP</th><th>DEF</th><th>Avoid</th><th>Hit%</th><th>EXP</th><th class='best'>Best combo</th><th>EXP/cast</th>"+combos.map(c=>"<th>"+c.lab+"</th>").join("")+"</tr>";
+ for(const r of list){const m=r.m,b=r.best!==null?combos[r.best]:null;
+  h+="<tr><td>"+m.name+"</td><td>"+m.lv+"</td><td>"+m.hp.toLocaleString()+"</td><td>"+m.pdef+"</td><td>"+m.eva+"</td><td>"+Math.round(r.hp*100)+"</td><td>"+m.exp+"</td><td class='best'>"+(b?b.lab+" · "+b.mp+" MP":"<span class='mu'>none</span>")+"</td><td>"+(b?r.epc.toFixed(1):"")+"</td>"+
+  r.p.map(p=>{const v=p*100;return"<td class='"+(p>=th?"ok":p>=.5?"mid":"")+"'>"+(v>=99.95?"100":v<.05?"–":v.toFixed(v<10?1:0))+"</td>"}).join("")+"</tr>"}
+ $("tb").innerHTML=h}
+function save(){try{const o={};IDS.forEach(i=>o[i]=$(i).type==="checkbox"?chk(i):$(i).value);localStorage.setItem("bcf",JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem("bcf")||"null");if(o)IDS.forEach(i=>{if(i in o){if($(i).type==="checkbox")$(i).checked=o[i];else $(i).value=o[i]}})}catch(e){}}
+let tm;const defer=()=>{save();clearTimeout(tm);tm=setTimeout(run,500)};
+const viewOnly=["th","onlyk"];
+load();IDS.forEach(i=>$(i).addEventListener("input",()=>{if(i==="th"||i==="onlyk"){save();render()}else defer()}));
+$("run").onclick=run;run();
+</script></body></html>
