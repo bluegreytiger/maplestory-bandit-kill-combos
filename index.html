@@ -39,7 +39,7 @@ td:first-child,th:first-child{text-align:left}
 a{color:var(--ac)}html{scroll-behavior:smooth}
 </style></head><body>
 <h1>Bandit Kill Combos</h1>
-<p class="sub">Which monsters die to a mix of Steal and Savage Blow? Enter your build, pick a threshold, read the table. Fan-made estimate, not official.</p>
+<p class="sub">Which monsters die to a mix of Steal, Double Stab and Savage Blow? Enter your build, pick a threshold, read the table. Fan-made estimate, not official.</p>
 <p class="sub"><a href="#oneshot">Jump to one-shot requirements ↓</a></p>
 <div class="card"><h2>Your build</h2><div class="g">
 <label>Level<input id="lv" type="number" value="70"></label>
@@ -94,7 +94,7 @@ function params(){
  const ml=(x=>x<1?0:Math.max(1,Math.floor(x/2)))(Math.min(20,num("mast")));
  return{lv:num("lv"),luk:num("luk"),sec:num("str")+num("dex"),acc:num("acc"),wat:num("watk"),cr:num("cr")/100,cd:num("cd")/100,
  M:(ml/10+.1)*.7,ap:num("ap"),pre:chk("pre"),
- sS:(sl<30?118+2*sl:180)/100,sAP:sl<30?sl+4:35,sCh:(sl<30?28+2*sl:90)/100,sMP:SMP[sl-1],
+ sS:(sl<30?118+2*sl:180)/100,sAP:sl<30?sl+4:35,sCh:(sl<30?28+2*sl:90)/100,sMP:SMP[sl-1]||0,
  bS:[65,66,67,68,69,70,71,72,73,75][(bl-1)%10]/100,bH:bl<11?4:bl<21?5:6,bMP:bmp(bl),dS:(dl<20?76+4*dl:160)/100,dMP:dl<5?8:dl<8?9:dl<20?10+Math.floor((dl-8)/2):16,sl,bl,dl};}
 function hitP(k,m){const L=Math.max(0,m.lv-k.lv),A=k.acc*100/(10*L+255),D=A-m.eva;
  if(m.eva<=0||D>=25+L*(.5*k.lv+15))return 1;const f=.15+.2/(1+Math.exp(D/12)),q=m.eva/A;
