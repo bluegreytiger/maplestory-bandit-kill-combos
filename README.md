@@ -4,17 +4,17 @@ A browser tool for **MapleStory Classic World** Bandits. It answers two question
 
 Pick combos like `1S+1SB`, `2S+1SB` or `1S+2SB`, enter your build, and the tool simulates each combo against every monster. It shows the kill probability and ranks killable monsters by EXP per cast.
 
-**Live site:** https://bluegreytiger.github.io/maplestory-bandit-kill-combos/
+**Live site:** https://YOUR-USERNAME.github.io/YOUR-REPO/
 
 > Fan-made estimate. Probabilities come from a Monte Carlo simulation and are not a guarantee. Not affiliated with Nexon.
 
 ## Features
 
 - Test any mix of Steal, Double Stab and Savage Blow casts (up to 4 of each, with a cap on total casts).
-- A "What do I need to one-shot?" table that shows the lowest W.ATK, and separately the lowest LUK, that reaches your target kill chance against each monster.
+- A "What do I need to one-shot?" table that shows the lowest W.ATK, and separately the lowest LUK, that reaches your target kill chance against each monster, plus a recommended level based on editable per-level gains in LUK and accuracy (W.ATK is held fixed, since it depends on your gear).
 - Kill probability for every monster and combo, with a configurable threshold (default 95%).
-- "Best combo" column: the fewest casts that reach your threshold, with MP as the tiebreaker.
-- Ranking by EXP per cast.
+- "Best kill combo per monster" table: the cheapest combo that reaches your threshold (fewest casts, then lowest MP), with separate Casts, MP, EXP/cast and EXP/MP columns.
+- A sort box to rank monsters by EXP per cast, EXP per MP, EXP per kill or level.
 - Choose whether Steal or Savage Blow goes first, so Steal's Attack Power buff can help the Savage Blow after a successful steal.
 - Hide bosses and quest or test variants, or show only killable monsters.
 - Your inputs are saved in your browser (localStorage).
@@ -59,6 +59,7 @@ A combo counts as a kill if total damage reaches the monster's HP.
 
 ## Limitations
 
+- Recommended level is a rough guide. It assumes the per-level gains you enter (defaults: +5 LUK and +1.25 accuracy per level, with W.ATK held fixed) and searches up to 70 levels ahead.
 - The requirements table holds your accuracy at the value you enter, so LUK's effect on accuracy is not counted.
 - Poison, burn and other damage over time are not modeled.
 - Attack speed, MP running out, Steal's stun and other players' damage are not modeled.
