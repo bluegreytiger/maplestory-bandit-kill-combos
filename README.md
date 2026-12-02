@@ -4,7 +4,7 @@ A browser tool for **MapleStory Classic World** Bandits. It answers two question
 
 Pick combos like `1S+1SB`, `2S+1SB` or `1S+2SB`, enter your build, and the tool simulates each combo against every monster. It shows the kill probability and ranks killable monsters by EXP per cast.
 
-**Live site:** https://YOUR-USERNAME.github.io/YOUR-REPO/
+**Live site:** https://bluegreytiger.github.io/maplestory-bandit-kill-combos/
 
 > Fan-made estimate. Probabilities come from a Monte Carlo simulation and are not a guarantee. Not affiliated with Nexon.
 
