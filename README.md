@@ -80,14 +80,14 @@ Monsters are stored in the `MOBS` array near the top of the script in `index.htm
 
 ## Discord and social previews
 
-`index.html` has Open Graph tags and `og-image.png` (1200x630) is the preview image. In the `<head>` of `index.html`, replace `YOUR-USERNAME` and `YOUR-REPO` in the `og:url` and `og:image` lines with your own. Discord needs those to be full public URLs. After changing the tags, Discord may cache the old preview for a while, so test with a fresh link such as `https://<your-username>.github.io/<repo>/?v=2`.
+`index.html` has Open Graph tags and `og-image.png` (1200x630) is the preview image. In the `<head>` of `index.html`, replace `bluegreytiger` and `maplestory-bandit-kill-combos` in the `og:url` and `og:image` lines with your own. Discord needs those to be full public URLs. After changing the tags, Discord may cache the old preview for a while, so test with a fresh link such as `https://<your-username>.github.io/<repo>/?v=2`.
 
 ## Hosting on GitHub Pages
 
 1. Put `index.html`, `og-image.png`, `README.md` and `LICENSE` in the root of a repository.
 2. Open Settings, then Pages.
 3. Set Source to "Deploy from a branch", choose `main` and `/ (root)`, and save.
-4. The site goes live at `https://YOUR-USERNAME.github.io/YOUR-REPO/` after a minute or two.
+4. The site goes live at `https://bluegreytiger.github.io/maplestory-bandit-kill-combos/` after a minute or two.
 
 To run it locally, open `index.html` in a browser.
 
